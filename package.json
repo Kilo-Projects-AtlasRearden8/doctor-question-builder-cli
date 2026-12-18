@@ -1,0 +1,16 @@
+{
+  "name": "doctor-question-builder",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "CLI helping patients build a prioritized question list for doctor appointments (symptoms, medicines, side effects, follow-ups). Education only, never medical advice.",
+  "main": "cli.js",
+  "bin": {
+    "doctor-questions": "cli.js"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": ["cli", "patient", "appointment", "questions", "healthcare", "education"],
+  "author": "Asdale Dynamics, LLC",
+  "license": "MIT"
+}
