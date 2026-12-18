@@ -7,6 +7,8 @@ const DEFAULT_PRIORITY = 'medium';
 
 function printHelp() {
   console.log(`
+🩺  Doctor Question Builder — education only, never medical advice
+
 Usage:
   node cli.js add                          Interactive: build your question list
   node cli.js add --category <cat> --text <text> [--priority high|medium|low]
@@ -19,8 +21,10 @@ Categories: ${CATEGORIES.join(', ')}
 Priorities: ${PRIORITIES.join(', ')}
 Data file:    ${dataPath(process.env[PATH_ENV])}
 
-Example:
+Examples:
   node cli.js add --category medicines --text "Is dizziness a side effect of this new medicine?" --priority high
+  node cli.js add --category symptoms --text "Numb feet for two weeks"
+  node cli.js list
 `);
 }
 
@@ -43,20 +47,25 @@ async function runAddInteractive(path) {
         return answer === undefined ? '' : answer.trim();
       };
   try {
-    console.log('\nDoctor Question Builder - education only, not medical advice.\n');
-    console.log('Add questions by category. Press Enter with no category when done.\n');
+    console.log('\n🩺  Doctor Question Builder');
+    console.log('   Education only — not medical advice.\n');
+    console.log('Add questions by category. Press Enter on an empty category when done.\n');
     const data = loadData(path);
     let added = 0;
     while (true) {
-      const category = await ask(`Category (${CATEGORIES.join('/')}) or blank to finish:`);
+      const category = await ask(
+        `Category [${CATEGORIES.join(', ')}] (blank to finish):`
+      );
       if (!category) break;
-      const text = await ask(`${category} question (blank to skip):`);
+      const text = await ask(`  Your ${category} question:`);
       if (!text) continue;
-      const priority = await ask(`Priority (${PRIORITIES.join('/')}) [${DEFAULT_PRIORITY}]:`);
+      const priority = await ask(
+        `  Priority [${PRIORITIES.join(', ')}] (default: ${DEFAULT_PRIORITY}):`
+      );
       const prio = PRIORITIES.includes(priority) ? priority : DEFAULT_PRIORITY;
       addItem(data, { category, text, priority: prio });
       added += 1;
-      console.log(`  Added.`);
+      console.log(`  ✓ Added.`);
     }
     if (added === 0) {
       console.log('\nNo questions added.');

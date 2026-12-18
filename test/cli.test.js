@@ -52,7 +52,7 @@ test('list orders high priority before low priority', async () => {
     runCli(['add', '--category', 'symptoms', '--text', 'Numb feet for two weeks.', '--priority', 'high'], path);
     const out = runCli(['list'], path);
     const high = out.indexOf('[Symptoms] Numb feet for two weeks.');
-    const low = out.indexOf('[Follow-ups] Book blood work.');
+    const low = out.indexOf('[Follow Ups] Book blood work.');
     assert.ok(high >= 0);
     assert.ok(low >= 0);
     assert.ok(high < low);

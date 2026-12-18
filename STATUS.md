@@ -11,8 +11,8 @@ License: MIT. Copyright (c) 2026 Asdale Dynamics, LLC. Credited in README.md and
 Files:
 - cli.js - executable CLI entry point (shebang, `node cli.js`)
 - lib/questions.js - core logic: load/save, add, remove, sort, render
-- test/questions.test.js - unit tests for core logic
-- test/cli.test.js - CLI tests via subprocess
+- test/questions.test.js - unit tests for core logic (18 tests)
+- test/cli.test.js - CLI tests via subprocess (7 tests)
 - package.json - `npm test` runs `node --test`
 - README.md - usage with copy-paste commands, credits Asdale Dynamics, LLC
 - LICENSE - MIT with exact copyright line
@@ -38,7 +38,7 @@ Data file: `~/.doctor-question-builder/questions.json` (all data stays on the lo
 
 Tests cover: data path resolution, load/save round-trip, corrupt-file tolerance, category/priority/text validation, sorting by priority then category, rendering (disclaimer, sections, priority grouping, empty state), CLI add/list/remove/clear, unknown commands, missing args, and interactive add from piped stdin.
 
-Manual smoke test confirmed: add four questions across categories and priorities, `list` prints them ordered high -> medium -> low with category labels and the education disclaimer, `remove --id` deletes an item, `list` then shows the empty state.
+Manual smoke test confirmed: add four questions across categories and priorities, `list` prints them ordered high → medium → low with friendly category labels (Symptoms, Medicines, Side Effects, Follow Ups) and the education disclaimer, `remove --id` deletes an item, `list` then shows the empty state. Interactive mode works with piped stdin for CI/testing.
 
 ## Known gaps
 

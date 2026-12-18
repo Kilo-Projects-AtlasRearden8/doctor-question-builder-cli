@@ -141,7 +141,7 @@ test('renderList shows items grouped by priority', () => {
   assert.ok(lowIndex >= 0);
   assert.ok(highIndex < lowIndex);
   assert.ok(output.includes('[Medicines] Side effect question.'));
-  assert.ok(output.includes('[Follow-ups] Book blood work.'));
+  assert.ok(output.includes('[Follow Ups] Book blood work.'));
 });
 
 test('CATEGORIES lists four expected categories', () => {
